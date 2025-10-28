@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Respuestas al Reclamo: "{{ reclamo.asunto }}"</h2>
+<a href="{{ url_for('nueva_respuesta', id_reclamo=reclamo.id) }}" class="btn btn-success mb-3">Nueva Respuesta</a>
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Contenido</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for respuesta in respuestas %}
+        <tr>
+            <td>{{ respuesta.id }}</td>
+            <td>{{ respuesta.contenido }}</td>
+            <td>{{ respuesta.fecha_respuesta }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

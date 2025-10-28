@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <div class="card-header"><h2>Nueva Respuesta</h2></div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label for="contenido" class="form-label">Contenido</label>
+                <textarea class="form-control" name="contenido" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="fecha_respuesta" class="form-label">Fecha de Respuesta</label>
+                <input type="date" class="form-control" name="fecha_respuesta" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

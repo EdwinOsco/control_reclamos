@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>{{ reclamo and 'Editar' or 'Nuevo' }} Reclamo</h2>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            {% if not reclamo %}
+            <div class="mb-3">
+                <label for="id_usuario" class="form-label">Usuario</label>
+                <select class="form-select" name="id_usuario" required>
+                    {% for usuario in usuarios %}
+                    <option value="{{ usuario.id }}">{{ usuario.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+            <div class="mb-3">
+                <label for="asunto" class="form-label">Asunto</label>
+                <input type="text" class="form-control" name="asunto" value="{{ reclamo.asunto if reclamo else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="descripcion" class="form-label">Descripción</label>
+                <textarea class="form-control" name="descripcion" required>{{ reclamo.descripcion if reclamo else '' }}</textarea>
+            </div>
+            {% if reclamo %}
+            <div class="mb-3">
+                <label for="estado" class="form-label">Estado</label>
+                <select class="form-select" name="estado" required>
+                    <option value="pendiente" {% if reclamo.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
+                    <option value="resuelto" {% if reclamo.estado == 'resuelto' %}selected{% endif %}>Resuelto</option>
+                </select>
+            </div>
+            {% else %}
+            <div class="mb-3">
+                <label for="fecha" class="form-label">Fecha</label>
+                <input type="date" class="form-control" name="fecha" required>
+            </div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{{ url_for('reclamos') }}" class="btn btn-danger">Volver</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

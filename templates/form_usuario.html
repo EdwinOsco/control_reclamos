@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>{{ usuario and 'Editar' or 'Nuevo' }} Usuario</h2>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" name="nombre" value="{{ usuario.nombre if usuario else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="correo" class="form-label">Correo</label>
+                <input type="email" class="form-control" name="correo" value="{{ usuario.correo if usuario else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="tipo" class="form-label">Tipo</label>
+                <select class="form-select" name="tipo" required>
+                    <option value="cliente" {% if usuario and usuario.tipo == 'cliente' %}selected{% endif %}>Cliente</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a class="btn btn-danger" href="{{ url_for('usuarios') }}">Volver</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
